@@ -29,7 +29,7 @@ use crate::rt;
 ///     Capacity of the default metadata cache in bytes.
 /// index_cache_backend : str or dict, optional
 ///     Custom index cache backend. Strings are backend URIs such as
-///     ``"moka://?capacity=1048576"``. Dicts must contain ``"kind"`` and may
+///     ``"moka://?capacity=1048576&time_to_idle_ms=3600000"``. Dicts must contain ``"kind"`` and may
 ///     contain ``"options"``, for example
 ///     ``{"kind": "moka", "options": {"capacity": "1048576"}}``.
 /// metadata_cache_backend : str or dict, optional

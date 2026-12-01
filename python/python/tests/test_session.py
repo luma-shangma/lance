@@ -81,6 +81,16 @@ def test_cache_backend_uri_config():
     assert session.index_cache_size_bytes() == 0
 
 
+def test_cache_backend_uri_config_with_time_to_idle():
+    session = lance.Session(
+        metadata_cache_backend=("moka://?capacity=1048576&time_to_idle_ms=60000")
+    )
+
+    diagnostics = session.cache_diagnostics()["metadata"]["backend"]
+    assert diagnostics["kind"] == "moka"
+    assert diagnostics["capacity_bytes"] == 1048576
+
+
 def test_cache_backend_dict_config():
     session = lance.Session(
         index_cache_backend={

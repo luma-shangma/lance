@@ -269,6 +269,10 @@ Compare snapshots around the same operation when diagnosing a workload:
   `moka://?capacity=<bytes>&size_removal_metrics=true` or
   `MokaCacheBackend::builder(capacity).with_size_removal_metrics().build()`. The opt-in listener
   adds work to cache removals and replacements.
+- Long-lived sessions can reclaim entries that have gone unused by configuring Moka's optional
+  time-to-idle policy, for example
+  `moka://?capacity=<bytes>&time_to_idle_ms=3600000`. Each cache hit restarts that entry's idle
+  timer. The policy is disabled by default and composes with the existing weighted capacity limit.
 - A zero-capacity cache reports `enabled=False` and no utilization. Depending on the backend path,
   `disabled_write_rejections` or `disabled_bypasses` explains why loaded values were not retained.
   Low utilization can also accompany an entry that is too large for policy admission.

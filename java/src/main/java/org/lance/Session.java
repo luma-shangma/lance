@@ -39,7 +39,7 @@ import java.util.Map;
  *
  * // Select registered cache backends using URIs or structured configuration
  * Session backendSession = Session.builder()
- *     .indexCacheBackend("moka://?capacity=1073741824")
+ *     .indexCacheBackend("moka://?capacity=1073741824&time_to_idle_ms=3600000")
  *     .metadataCacheBackend(CacheBackendConfig.builder("moka")
  *         .option("capacity", "268435456")
  *         .build())

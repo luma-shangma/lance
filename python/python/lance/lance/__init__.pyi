@@ -410,7 +410,7 @@ class _Session:
         """Create a Lance session.
 
         Cache backends may be backend URI strings such as
-        ``"moka://?capacity=1048576"`` or dictionaries such as
+        ``"moka://?capacity=1048576&time_to_idle_ms=3600000"`` or dictionaries such as
         ``{"kind": "moka", "options": {"capacity": "1048576"}}``.
         ``index_cache_backend`` is mutually exclusive with
         ``index_cache_size_bytes``. ``metadata_cache_backend`` is mutually
